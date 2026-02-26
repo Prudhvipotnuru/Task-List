@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <h1>User Registration form</h1>
+    <h4 th:text="${msg}" class="text-success"></h4>
+    <form th:action="@{/saveUser}" th:object="${user}" method="post">
+    <table class="table table-bordered table-striped">
+    <tr>
+        <td>Name:</td>
+        <td><input type="text" th:field="*{name}" class="form-control"></td>
+        <td th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"/>
+    </tr>
+    <tr>
+        <td>Email:</td>
+        <td><input type="email" th:field="*{email}" class="form-control"></td>
+        <td th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"/>
+    </tr>
+    <tr>
+        <td>Password:</td>
+        <td><input type="password" th:field="*{password}" class="form-control"></td>
+        <td th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"/>
+    </tr>
+    <tr>
+        <td>Gender:</td>
+        <td>
+            <input type="radio" th:field="*{gender}" value="MALE" class="form-check-input"> Male
+            <input type="radio" th:field="*{gender}" value="FEMALE" class="form-check-input"> Female
+            <td th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" class="text-danger"/>
+        </td>
+    </tr>
+    <tr>
+        <td>Date of Birth:</td>
+        <td><input type="date" th:field="*{dob}" class="form-control"></td>
+        <td th:if="${#fields.hasErrors('dob')}" th:errors="*{dob}" class="text-danger"/>
+    </tr>
+    <tr>
+        <td><a href="/" class="btn btn-secondary">Reset</a></td>
+        <td><button type="submit" class="btn btn-primary">Submit</button></td>
+    </tr>
+    </table>
+    </form>
+    <td><a href="/loginPage" class="btn btn-secondary">Already have an account? Sign in</a></td>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
