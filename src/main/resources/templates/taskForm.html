@@ -34,9 +34,9 @@
         <td th:if="${#fields.hasErrors('status')}" th:errors="*{status}" class="text-danger"/>
     </tr>
     <tr>
-        <td><a th:href="@{/taskForm/{id}(id=${user.userId})}" class="btn btn-info">Reset</a></td>
+        <td><a th:href="@{/taskForm/{id}(id=${user.userId})}" class="btn btn-secondary">Reset</a></td>
         <td><button type="submit" class="btn btn-primary">Submit</button></td>
-        <td><a th:href="@{/viewTasks/{id}(id=${user.userId})}" class="btn btn-secondary">View my task list</a></td>
+        <td><a th:href="@{/viewTasks/{id}(id=${user.userId})}" class="btn btn-success">View my task list</a></td>
     </tr>
     </table>
     </form>
